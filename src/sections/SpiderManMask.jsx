@@ -116,10 +116,10 @@ const SpiderManMask = () => {
   }, [showMask, isMobile, idleMaskPosition]);
 
   const finalMaskScale = isMobile ? 0.0475 : 0.059;
-  const finalMaskPosition = isMobile ? [0, 0.1, 0] : [0, -0.3, 0];
+  const finalMaskPosition = isMobile ? [0, 0.3, 0] : [0, -0.3, 0];
 
   return (
-    <section className="relative w-full min-h-screen overflow-hidden pt-20 flex flex-col items-center bg-[#020617]">
+    <section className="relative w-full min-h-screen overflow-hidden pt-16 md:pt-20 flex flex-col items-center bg-[#020617]">
       <style>
         {`
           @keyframes scanWipe {
@@ -157,7 +157,7 @@ const SpiderManMask = () => {
 
       <div
         ref={containerRef}
-        className="relative w-full max-w-[950px] h-[550px] md:h-[700px] !cursor-pointer z-10"
+        className="relative w-full max-w-[950px] h-[calc(100svh-4rem)] sm:h-[calc(100svh-5rem)] md:h-[700px] !cursor-pointer z-10"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={handleMouseLeave}
         onMouseMove={(e) => handleMove(e.clientX, e.clientY)}
@@ -170,9 +170,9 @@ const SpiderManMask = () => {
           alt="Hari Haran"
           className="absolute inset-0 w-full h-full object-cover z-10 transition-transform duration-300 ease-out !cursor-pointer"
           style={{
-            objectPosition: "60% top",
+            objectPosition: isMobile ? "50% top" : "60% top",
             transformOrigin: "center bottom",
-            transform: `translate3d(${mousePos.x}px, ${mousePos.y}px, 0) scale(${isMobile ? 0.88 : 0.9})`,
+            transform: `translate3d(${mousePos.x}px, ${mousePos.y}px, 0) scale(${isMobile ? 1 : 0.9})`,
             willChange: "transform",
           }}
         />
