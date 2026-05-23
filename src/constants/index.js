@@ -133,7 +133,7 @@ export const projects = [
     description:
       "A full-featured, responsive e-commerce web application built with React.js and Next.js. Includes product listings, cart management, REST API integration, and a sleek, modern UI styled with Tailwind CSS.",
     href: "#",
-    image: "/assets/projects/electronics-store.jpg",
+    image: "/assets/projects/E_commerce.png",
     bgImage: "/assets/backgrounds/ecommerce-bg.png",
     frameworks: [
       { id: 1, name: "React.js" },
@@ -162,5 +162,5 @@ export const socials = [
   { name: "Instagram", href: "https://www.instagram.com/itz_harry_.93?igsh=YzR4aGoxc3RlNHAy" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/hari-haran-749aa92b4" },
   { name: "GitHub", href: "https://github.com/harytechie" },
-  { name: "CV", href: "/assets/doument/Hariharan_Resume_final.pdf" },
+  { name: "CV", href: "/assets/doument/Resume_Hariharan_C-1.pdf" },
 ];
