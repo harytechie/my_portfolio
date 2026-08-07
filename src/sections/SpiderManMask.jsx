@@ -15,11 +15,32 @@ const SpiderManMask = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
   const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isVisible, setIsVisible] = useState(true);
 
   const containerRef = useRef(null);
   const hoverCanvasRef = useRef(null);
+  const sectionRef = useRef(null);
   const tl = useRef(null);
   const isHoveredRef = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
 
   const showMask = isHovered;
   const idleMaskPosition = isMobile ? "calc(50% + 100px) center" : "calc(50% + 170px) center";
@@ -119,7 +140,7 @@ const SpiderManMask = () => {
   const finalMaskPosition = isMobile ? [0, 0.3, 0] : [0, -0.3, 0];
 
   return (
-    <section className="relative w-full min-h-screen overflow-hidden pt-16 md:pt-20 flex flex-col items-center bg-[#020617]">
+    <section ref={sectionRef} className="relative w-full min-h-screen overflow-hidden pt-16 md:pt-20 flex flex-col items-center bg-[#020617]">
       <style>
         {`
           @keyframes scanWipe {
@@ -152,7 +173,7 @@ const SpiderManMask = () => {
       </div>
 
       <div className="absolute inset-0 z-0 pointer-events-none opacity-80">
-        <BackgroundBeams />
+        {isVisible && <BackgroundBeams />}
       </div>
 
       <div
@@ -192,52 +213,54 @@ const SpiderManMask = () => {
             willChange: "opacity",
           }}
         >
-          <Canvas
-            shadows
-            transparent
-            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 2)}
-            camera={{ position: [0, 0, -12], fov: 22, near: 0.1, far: 50 }}
-            style={{
-              pointerEvents: isHovered ? "auto" : "none",
-              touchAction: "none",
-            }}
-          >
-            <Suspense fallback={null}>
-              <ambientLight intensity={isHovered ? 2 : 0.5} />
-              <directionalLight
-                position={[0, 5, 5]}
-                intensity={isHovered ? 4 : 0}
-                color="#ffffff"
-              />
-              <spotLight
-                position={[5, 5, -5]}
-                intensity={isHovered ? 5 : 0}
-                color="#ff4444"
-              />
-              <SpiderManSymbiote
-                wireframeMode={!isHovered}
-                scale={finalMaskScale}
-                position={finalMaskPosition}
-                mousePos={mousePos}
-              />
-              <Environment resolution={256} preset="city">
-                <group rotation={[-Math.PI / 3, 4, 1]}>
-                  <Lightformer
-                    form={"circle"}
-                    intensity={isHovered ? 4 : 0}
-                    position={[0, 5, -9]}
-                    scale={10}
-                  />
-                  <Lightformer
-                    form={"circle"}
-                    intensity={isHovered ? 4 : 0}
-                    position={[0, 3, 1]}
-                    scale={10}
-                  />
-                </group>
-              </Environment>
-            </Suspense>
-          </Canvas>
+          {isVisible && (
+            <Canvas
+              shadows
+              transparent
+              dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 2)}
+              camera={{ position: [0, 0, -12], fov: 22, near: 0.1, far: 50 }}
+              style={{
+                pointerEvents: isHovered ? "auto" : "none",
+                touchAction: "none",
+              }}
+            >
+              <Suspense fallback={null}>
+                <ambientLight intensity={isHovered ? 2 : 0.5} />
+                <directionalLight
+                  position={[0, 5, 5]}
+                  intensity={isHovered ? 4 : 0}
+                  color="#ffffff"
+                />
+                <spotLight
+                  position={[5, 5, -5]}
+                  intensity={isHovered ? 5 : 0}
+                  color="#ff4444"
+                />
+                <SpiderManSymbiote
+                  wireframeMode={!isHovered}
+                  scale={finalMaskScale}
+                  position={finalMaskPosition}
+                  mousePos={mousePos}
+                />
+                <Environment resolution={256} preset="city">
+                  <group rotation={[-Math.PI / 3, 4, 1]}>
+                    <Lightformer
+                      form={"circle"}
+                      intensity={isHovered ? 4 : 0}
+                      position={[0, 5, -9]}
+                      scale={10}
+                    />
+                    <Lightformer
+                      form={"circle"}
+                      intensity={isHovered ? 4 : 0}
+                      position={[0, 3, 1]}
+                      scale={10}
+                    />
+                  </group>
+                </Environment>
+              </Suspense>
+            </Canvas>
+          )}
         </div>
       </div>
     </section>

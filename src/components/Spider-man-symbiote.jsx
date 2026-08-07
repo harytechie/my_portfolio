@@ -20,7 +20,7 @@ export default function SpiderManSymbiote({
 
       meshGroupRef.current.rotation.y = THREE.MathUtils.lerp(
         meshGroupRef.current.rotation.y,
-        targetRotationY + Math.PI, 
+        targetRotationY + Math.PI,
         delta * 3,
       );
       meshGroupRef.current.rotation.x = THREE.MathUtils.lerp(
@@ -51,7 +51,7 @@ export default function SpiderManSymbiote({
         <group rotation={[1.732, 0.011, 0]}>
           <group rotation={[-Math.PI, 0, 0]}>
             <group
-              position={[0, 0, 0]} 
+              position={[0, 0, 0]}
               rotation={[0.23, 0, Math.PI]}
             >
               <mesh geometry={nodes.BlackSpidey001_Red_0.geometry}>

@@ -8,7 +8,6 @@ import About from "./sections/About";
 import Works from "./sections/Works";
 import ContactSummary from "./sections/ContactSummary";
 import Contact from "./sections/Contact";
-import { useProgress } from "@react-three/drei";
 import SpiderManMask from "./sections/SpiderManMask";
 
 // All heavy images that need to be preloaded before showing the UI
@@ -20,7 +19,6 @@ const PRELOAD_IMAGES = [
 ];
 
 const App = () => {
-  const { progress: threeProgress } = useProgress();
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const [imgProgress, setImgProgress] = useState(0);
   const [isReady, setIsReady] = useState(false);
@@ -46,21 +44,15 @@ const App = () => {
     Promise.all(promises).then(() => setImagesLoaded(true));
   }, []);
 
-  // Combined progress: 50% weight for images, 50% for 3D model
-  const combinedProgress = Math.round(
-    imgProgress * 0.5 + threeProgress * 0.5
-  );
-
-  // Show UI only when combined progress is 100%
-  // We use extra buffer to ensure Three.js has compiled all shaders
+  // Show UI only when images are fully preloaded (3D model loads in the background)
   useEffect(() => {
-    if (combinedProgress >= 100) {
+    if (imgProgress >= 100) {
       const timer = setTimeout(() => {
         setIsReady(true);
-      }, 1000); // 1-second buffer for rendering stability
+      }, 300); // 300ms buffer for smooth rendering entry
       return () => clearTimeout(timer);
     }
-  }, [combinedProgress]);
+  }, [imgProgress]);
 
   return (
     <ReactLenis
@@ -71,12 +63,12 @@ const App = () => {
       {!isReady && (
         <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-black text-white transition-opacity duration-700 font-light">
           <p className="mb-4 text-xl tracking-widest animate-pulse">
-            Loading {combinedProgress}%
+            Loading {imgProgress}%
           </p>
           <div className="relative h-1 overflow-hidden rounded w-60 bg-white/20">
             <div
               className="absolute top-0 left-0 h-full transition-all duration-300 bg-white"
-              style={{ width: `${combinedProgress}%` }}
+              style={{ width: `${imgProgress}%` }}
             />
           </div>
         </div>
