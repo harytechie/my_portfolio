@@ -7,7 +7,7 @@ import { BackgroundBeams } from "./../components/BackgroundBeams";
 
 const bgTextureLines = "/images/movieposter.avif";
 const spider = "/images/spider.jpg";
-import SpiderManSymbiote from "../components/Spider-man-symbiote.jsx";
+// import SpiderManSymbiote from "../components/Spider-man-symbiote.jsx";
 
 const verticalScannerMask = `linear-gradient(to right, transparent, black 15%, black 85%, transparent)`;
 
@@ -213,6 +213,7 @@ const SpiderManMask = () => {
             willChange: "opacity",
           }}
         >
+          {/* Disconnected Spider-Man 3D model
           {isVisible && (
             <Canvas
               shadows
@@ -261,6 +262,7 @@ const SpiderManMask = () => {
               </Suspense>
             </Canvas>
           )}
+          */}
         </div>
       </div>
     </section>
