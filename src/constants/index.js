@@ -132,7 +132,7 @@ export const projects = [
     name: "E-Commerce Web Application",
     description:
       "A full-featured, responsive e-commerce web application built with React.js and Next.js. Includes product listings, cart management, REST API integration, and a sleek, modern UI styled with Tailwind CSS.",
-    href: "#",
+    href: "https://atelier-azure.vercel.app/",
     image: "/assets/projects/E_commerce.png",
     bgImage: "/assets/backgrounds/ecommerce-bg.png",
     frameworks: [
